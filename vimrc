@@ -5,6 +5,9 @@ syntax enable
 " -----------------------------------------------------------------------------
 " General behaviour
 " -----------------------------------------------------------------------------
+set esckeys
+set ttimeout
+set ttimeoutlen=1000
 set encoding=utf-8
 set hidden                      " keep buffers around when switching
 set backspace=indent,eol,start
@@ -13,7 +16,6 @@ set nobackup nowritebackup
 set undofile undodir=~/.vim/undo//
 set directory=~/.vim/swap//
 set history=1000
-set ttimeoutlen=10              " no delay leaving insert mode
 set updatetime=300
 set splitbelow splitright
 set lazyredraw
@@ -57,7 +59,6 @@ set statusline=%<%f\ %h%m%r%=%{StatusIndent()}\ \ %{&ft}\ \ %-14.(%l,%c%V%)\ %P
 " -----------------------------------------------------------------------------
 set incsearch hlsearch
 set ignorecase smartcase
-nnoremap <silent> <Esc><Esc> :nohlsearch<CR>
 
 if executable('rg')
   set grepprg=rg\ --vimgrep\ --smart-case
@@ -189,6 +190,7 @@ endif
 " -----------------------------------------------------------------------------
 let mapleader = ','
 
+nnoremap <leader><Space> :nohlsearch<CR>
 nnoremap <leader>w :write<CR>
 nnoremap <leader>q :quit<CR>
 nnoremap <leader>b :buffers<CR>:buffer<Space>
