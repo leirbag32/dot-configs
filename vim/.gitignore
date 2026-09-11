@@ -1,0 +1,8 @@
+# Plugins are cloned by :PluginInstall, not tracked here.
+pack/plugins/opt/*
+!pack/plugins/opt/.gitkeep
+
+# Runtime state
+undo/
+swap/
+.netrwhist
