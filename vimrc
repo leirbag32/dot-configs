@@ -54,6 +54,36 @@ function! StatusIndent() abort
 endfunction
 set statusline=%<%f\ %h%m%r%=%{StatusIndent()}\ \ %{&ft}\ \ %-14.(%l,%c%V%)\ %P
 
+
+" Buffer bar: list open buffers in the tabline, clickable on Vim 9.2.0338+
+let s:bufline_click = has('patch-9.2.0338')
+
+function! BufferLine() abort
+  let l:s = ''
+  for l:b in getbufinfo({'buflisted': 1})
+    let l:name = empty(l:b.name) ? '[No Name]' : fnamemodify(l:b.name, ':t')
+    let l:label = ' ' . l:b.bufnr . ':' . l:name . (l:b.changed ? ' +' : '') . ' '
+    let l:s .= (l:b.bufnr == bufnr('%') ? '%#TabLineSel#' : '%#TabLine#')
+    let l:s .= s:bufline_click
+          \ ? '%' . l:b.bufnr . '[BufferLineClick]' . l:label . '%[]'
+          \ : l:label
+  endfor
+  return l:s . '%#TabLineFill#'
+endfunction
+
+" Left click opens the buffer, middle click closes it
+function! BufferLineClick(info) abort
+  if a:info.button ==# 'l'
+    execute 'buffer' a:info.minwid
+  elseif a:info.button ==# 'm'
+    execute 'bdelete' a:info.minwid
+  endif
+  return 1
+endfunction
+
+set showtabline=2
+set tabline=%!BufferLine()
+
 " -----------------------------------------------------------------------------
 " Search
 " -----------------------------------------------------------------------------
