@@ -235,7 +235,7 @@ endfunction
 " -----------------------------------------------------------------------------
 augroup DevFiletypes
   autocmd!
-  autocmd FileType c,cpp call s:InKernelTree() ? s:KernelStyle() : s:UserspaceCStyle()
+  autocmd FileType c,cpp if s:InKernelTree() | call s:KernelStyle() | else | call s:UserspaceCStyle() | endif
   autocmd FileType rust call s:RustStyle()
 
   " Tab-indented by convention
